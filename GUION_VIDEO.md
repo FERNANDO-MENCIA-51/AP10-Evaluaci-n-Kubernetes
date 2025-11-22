@@ -1,123 +1,224 @@
 # 🎬 Guion para Video de Sustentación - Kubernetes
 
-**Duración estimada:** 3-5 minutos
+**Duración estimada:** 5-7 minutos
 **Autor:** Henry Lunazco
+
+---
+
+## 📋 REQUISITOS OBLIGATORIOS
+
+### ✅ Mostrar en el Video:
+1. **Gmail** con cuenta de Vallegrande
+2. **Dos imágenes Docker**: una de back y una de front
+3. **Demostrar** que el front se conecta al back
+4. **Archivos YML** con nomenclatura: `nombre-apellido-recurso.yml`
+5. **Aplicar** los yml con `kubectl apply -f`
+6. **Validar** pods, deployments y services
+7. **Abrir navegador** mostrando back y front funcionando
+
+### 🏆 RETO (Puntos Extra):
+1. Levantar **Argo CD** en el mismo cluster y poder ingresar
+2. Crear **ConfigMap y Secrets** y asignarlos al deployment
+3. Implementar **liveness y readiness** usando el puerto de la aplicación
+
+### ⚠️ CONDICIONES:
+- ❌ Si dos compañeros usan la misma cuenta/imagen Docker: **NO CUENTA**
+- ❌ Si dos compañeros usan el mismo nombre de usuario en terminal: **NO CUENTA**
+- ⚠️ Si no se demuestra la conexión frontend-backend: **-30% de la nota**
 
 ---
 
 ## 1. 🟢 Introducción y Credenciales (30 seg)
 
 **Acción:**
-*   Ten abierto tu navegador en Gmail.
-*   Ten abierta otra pestaña en Docker Hub con tu perfil.
+*   Ten abierto tu navegador en Gmail
+*   Ten abierta otra pestaña en Docker Hub con tu perfil
 
 **Guion:**
-> "Buenas tardes/días. Mi nombre es Henry Lunazco y voy a presentar la actividad de despliegue en Kubernetes para el sistema SIPREB."
+> "Buenas tardes/días. Mi nombre es Henry Lunazco y voy a presentar la actividad de despliegue en Kubernetes."
 >
 > "Primero, confirmo mi identidad mostrando mi cuenta de correo institucional de Vallegrande."
-> *(Muestra brevemente la esquina superior derecha de Gmail)*
+> *(Muestra brevemente la esquina superior derecha de Gmail con tu correo @vallegrande.edu.pe)*
 >
-> "Ahora, muestro mi repositorio en Docker Hub, donde he subido las imágenes de mis microservicios y frontend usando la nomenclatura requerida: `henry-lunazco-auth-service`, `henry-lunazco-maintenance-service` y `henry-lunazco-web-sipreb`."
-> *(Muestra las 3 imágenes en Docker Hub)*
+> "Ahora, muestro mi repositorio en Docker Hub, donde tengo mis dos imágenes: backend y frontend."
+> *(Muestra las imágenes en Docker Hub con tu nombre de usuario único)*
 
 ---
 
-## 2. 📄 Revisión de Archivos YAML (45 seg)
+## 2. 📄 Revisión de Archivos YAML (1 min)
 
 **Acción:**
-*   Ve a VS Code.
-*   Abre la carpeta `kubernetes-deployment`.
-*   Abre rápidamente los archivos mencionados.
+*   Ve a VS Code o tu editor
+*   Muestra la lista de archivos yml
+*   Abre rápidamente algunos archivos
 
 **Guion:**
-> "Aquí presento mis archivos de despliegue. Como pueden ver, he respetado la nomenclatura `nombre-apellido-recurso` tanto en los nombres de archivo como en su contenido."
+> "Aquí están mis archivos de configuración. Como pueden ver, todos siguen la nomenclatura `henry-lunazco-recurso`:"
 >
-> *(Abre `henry-lunazco-auth-deployment.yml`)*
-> "Este es el deployment del servicio de autenticación."
+> *(Muestra la lista de archivos)*
+> - `henry-lunazco-auth-deployment.yml`
+> - `henry-lunazco-auth-service.yml`
+> - `henry-lunazco-maintenance-deployment.yml`
+> - `henry-lunazco-maintenance-service.yml`
+> - `henry-lunazco-web-deployment.yml`
+> - `henry-lunazco-web-service.yml`
+> - `henry-lunazco-configmap.yml`
+> - `henry-lunazco-secrets.yml`
 >
-> *(Abre `henry-lunazco-maintenance-service.yml`)*
-> "Aquí está el servicio de mantenimiento. He configurado los servicios como `LoadBalancer` para exponer los puertos 5002 y 5007 directamente, tal como requiere mi aplicación frontend."
+> *(Abre uno de los deployments)*
+> "Dentro del contenido también uso la misma nomenclatura en los nombres de los recursos, labels y selectores."
 >
-> *(Abre `henry-lunazco-web-deployment.yml`)*
-> "Y este es el despliegue del frontend."
+> *(Muestra brevemente el deployment con liveness y readiness)*
+> "Como parte del reto, he implementado liveness y readiness probes usando el puerto de la aplicación."
 
 ---
 
-## 3. 🚀 Ejecución y Despliegue (1 min)
+## 3. 🚀 Aplicar Archivos en Kubernetes (1.5 min)
 
 **Acción:**
-*   Abre la terminal en la carpeta `kubernetes-deployment`.
-*   Ten los comandos listos o escríbelos.
+*   Abre la terminal
+*   Asegúrate de estar en la carpeta correcta
+*   Ejecuta los comandos uno por uno
 
 **Guion:**
-> "Procedo a aplicar las configuraciones en el clúster de Kubernetes."
+> "Ahora voy a aplicar todos los archivos yml en Kubernetes."
 >
-> "Primero, aplico los ConfigMaps y Secrets que forman parte del reto."
-> `kubectl apply -f henry-lunazco-configmap.yml`
-> `kubectl apply -f henry-lunazco-secrets.yml`
+> "Primero, aplico los ConfigMaps y Secrets:"
+> ```bash
+> kubectl apply -f henry-lunazco-configmap.yml
+> kubectl apply -f henry-lunazco-secrets.yml
+> ```
 >
-> "Ahora despliego los servicios de backend y frontend."
-> `kubectl apply -f henry-lunazco-auth-deployment.yml`
-> `kubectl apply -f henry-lunazco-auth-service.yml`
-> `kubectl apply -f henry-lunazco-maintenance-deployment.yml`
-> `kubectl apply -f henry-lunazco-maintenance-service.yml`
-> `kubectl apply -f henry-lunazco-web-deployment.yml`
-> `kubectl apply -f henry-lunazco-web-service.yml`
+> "Ahora aplico los deployments del backend:"
+> ```bash
+> kubectl apply -f henry-lunazco-auth-deployment.yml
+> kubectl apply -f henry-lunazco-auth-service.yml
+> kubectl apply -f henry-lunazco-maintenance-deployment.yml
+> kubectl apply -f henry-lunazco-maintenance-service.yml
+> ```
+>
+> "Y finalmente el frontend:"
+> ```bash
+> kubectl apply -f henry-lunazco-web-deployment.yml
+> kubectl apply -f henry-lunazco-web-service.yml
+> ```
+>
+> *(Espera a que cada comando se ejecute y muestre el mensaje de confirmación)*
 
 ---
 
-## 4. ✅ Validación de Recursos (1 min)
+## 4. ✅ Validación de Recursos (1.5 min)
 
 **Acción:**
-*   Ejecuta los comandos de validación en la terminal.
+*   Ejecuta cada comando de validación
+*   Muestra claramente los resultados
 
 **Guion:**
-> "Ahora validaré que todos los recursos se hayan creado correctamente."
+> "Ahora voy a validar que todos los recursos se hayan creado correctamente."
 >
-> "Verifico los **Pods**:"
-> `kubectl get pods -l owner=henry-lunazco`
-> "Como vemos, todos están en estado `Running` y listos."
+> **Paso 1: Validar Pods**
+> ```bash
+> kubectl get pods
+> ```
+> "Como pueden ver, todos los pods están en estado **Running** y no tienen reinicios."
 >
-> "Verifico los **Deployments**:"
-> `kubectl get deployment -l owner=henry-lunazco`
-> "Vemos que tienen las réplicas solicitadas y están disponibles."
+> **Paso 2: Validar Deployments**
+> ```bash
+> kubectl get deployment
+> ```
+> "Los deployments muestran **READY 2/2**, lo que significa que las réplicas están funcionando correctamente."
 >
-> "Verifico los **Services**:"
-> `kubectl get service -l owner=henry-lunazco`
-> "Aquí podemos confirmar los puertos expuestos: 5002 para Auth, 5007 para Mantenimiento y 5173 para el Frontend."
+> **Paso 3: Validar Services**
+> ```bash
+> kubectl get service
+> ```
+> "Aquí vemos los puertos expuestos para cada servicio."
+>
+> **Paso 4: Verificar Pods nuevamente**
+> ```bash
+> kubectl get pods
+> ```
+> "Confirmo que no hay errores ni reinicios en los pods."
 
 ---
 
-## 5. 🌐 Demostración Funcional (1 min)
+## 5. 🌐 Demostración en Navegador (1.5 min)
 
 **Acción:**
-*   Abre el navegador.
-*   Abre las 3 pestañas (Auth, Maintenance, Frontend).
+*   Abre el navegador
+*   Muestra el backend funcionando
+*   Muestra el frontend funcionando
+*   **IMPORTANTE:** Demuestra la conexión entre frontend y backend
 
 **Guion:**
-> "Para demostrar la funcionalidad, primero verifico los health checks de los backends."
+> "Ahora voy a demostrar que todo funciona correctamente en el navegador."
 >
-> *(Abre `http://localhost:5002/actuator/health`)*
-> "El servicio de Autenticación está activo."
+> **Paso 1: Verificar Backend**
+> *(Abre el puerto del servicio backend, ejemplo: `http://localhost:5002` o el puerto que uses)*
+> "Aquí está el backend funcionando. Pueden ver que responde correctamente."
 >
-> *(Abre `http://localhost:5007/actuator/health`)*
-> "El servicio de Mantenimiento está activo."
+> **Paso 2: Verificar Frontend**
+> *(Abre el puerto del servicio frontend, ejemplo: `http://localhost:5173` o el puerto que uses)*
+> "Y aquí está el frontend cargando."
 >
-> "Finalmente, ingreso al Frontend en el puerto 5173."
-> *(Abre `http://localhost:5173`)*
+> **Paso 3: DEMOSTRAR LA CONEXIÓN (MUY IMPORTANTE)**
+> *(Realiza una acción en el frontend que llame al backend)*
+> "Ahora voy a demostrar que el frontend se conecta al backend."
+> *(Ejemplo: hacer login, cargar datos, hacer una petición, abrir la consola del navegador mostrando las llamadas API)*
 >
-> "Como pueden observar, la aplicación carga correctamente y muestra los datos de mantenimientos, lo que demuestra que el frontend se está conectando exitosamente con el backend a través de Kubernetes."
+> "Como pueden ver, el frontend está consumiendo datos del backend exitosamente. Esto demuestra que la conexión entre ambos servicios funciona correctamente en Kubernetes."
 
 ---
 
-## 6. 🏆 Cierre y Reto (30 seg)
+## 6. 🏆 Reto Adicional (Opcional - 1 min)
 
-**Acción:**
-*   Vuelve brevemente a VS Code o muestra la terminal.
+**Si completaste el reto, muestra:**
 
 **Guion:**
-> "Para finalizar, menciono que he cumplido con el reto propuesto implementando:"
-> 1. "ConfigMaps y Secrets para manejar la configuración sensible."
-> 2. "Liveness y Readiness probes en los deployments para asegurar la salud de los contenedores."
+> "Como parte del reto adicional, he implementado:"
+>
+> **1. ConfigMap y Secrets**
+> *(Muestra brevemente en terminal o VS Code)*
+> ```bash
+> kubectl get configmap
+> kubectl get secrets
+> ```
+> "Estos están asignados a los deployments para manejar configuración y datos sensibles."
+>
+> **2. Liveness y Readiness Probes**
+> *(Muestra en el archivo deployment)*
+> "He configurado health checks usando el puerto de la aplicación para asegurar que los pods estén saludables."
+>
+> **3. Argo CD (si lo implementaste)**
+> *(Muestra Argo CD en el navegador)*
+> "Y aquí está Argo CD funcionando en el mismo cluster."
+
+---
+
+## 7. 🎬 Cierre (15 seg)
+
+**Guion:**
+> "En resumen, he demostrado:"
+> - ✅ Mis credenciales de Vallegrande
+> - ✅ Mis imágenes Docker únicas
+> - ✅ Archivos yml con nomenclatura correcta
+> - ✅ Despliegue exitoso en Kubernetes
+> - ✅ Validación de pods, deployments y services
+> - ✅ **Conexión funcional entre frontend y backend**
 >
 > "Eso sería todo. Muchas gracias."
+
+---
+
+## 📝 CHECKLIST FINAL
+
+Antes de grabar, verifica:
+- [ ] Gmail abierto con cuenta @vallegrande.edu.pe
+- [ ] Docker Hub con tus imágenes (nombre único)
+- [ ] Todos los archivos yml creados con nomenclatura correcta
+- [ ] Terminal mostrando tu nombre de usuario único
+- [ ] Kubernetes cluster funcionando
+- [ ] Navegador listo para mostrar back y front
+- [ ] Plan claro para demostrar la conexión frontend-backend
+- [ ] (Opcional) ConfigMap, Secrets, Liveness/Readiness implementados
+- [ ] (Opcional) Argo CD funcionando
