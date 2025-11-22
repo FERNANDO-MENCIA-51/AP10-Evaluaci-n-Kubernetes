@@ -19,7 +19,7 @@ Este directorio contiene los manifiestos de Kubernetes para desplegar la aplicac
 
 ### 🔹 Frontend
 - `henry-lunazco-web-deployment.yml`
-- `henry-lunazco-web-service.yml` (Puerto: 3000)
+- `henry-lunazco-web-service.yml` (Puerto: 5173)
 
 ### 🔹 Configuración (Reto)
 - `henry-lunazco-configmap.yml`
@@ -83,3 +83,4 @@ Para eliminar todo el despliegue:
 ```powershell
 kubectl delete all,configmap,secret -l owner=henry-lunazco
 ```
+
