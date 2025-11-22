@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: henry-lunazco-configmap
+  labels:
+    owner: henry-lunazco
+data:
+  # Configuración general
+  TZ: "America/Lima"
+  SPRING_PROFILES_ACTIVE: "prod"
+  
+  # Configuración del servicio de autenticación
+  AUTH_SERVICE_PORT: "5002"
+  
+  # Configuración del servicio de mantenimiento
+  MAINTENANCE_SERVICE_PORT: "5007"
+  
+  # URLs de servicios internos
+  AUTH_SERVICE_URL: "http://henry-lunazco-auth-service:5002"
+  MAINTENANCE_SERVICE_URL: "http://henry-lunazco-maintenance-service:5007"
