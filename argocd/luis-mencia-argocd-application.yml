@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: luis-mencia-app
+  namespace: argocd
+  labels:
+    owner: luis-mencia
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/FERNANDO-MENCIA-51/AP10-Evaluaci-n-Kubernetes.git
+    targetRevision: HEAD
+    path: .
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

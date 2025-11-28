@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: luis-mencia-auth-service
+  labels:
+    app: luis-mencia-auth
+    tier: backend
+    owner: luis-mencia
+spec:
+  type: LoadBalancer
+  selector:
+    app: luis-mencia-auth
+  ports:
+    - protocol: TCP
+      port: 5002
+      targetPort: 5002
+  sessionAffinity: None

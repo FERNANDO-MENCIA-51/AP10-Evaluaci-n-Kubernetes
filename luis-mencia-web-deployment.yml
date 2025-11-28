@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: luis-mencia-web-deployment
+  labels:
+    app: luis-mencia-web
+    tier: frontend
+    owner: luis-mencia
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: luis-mencia-web
+  template:
+    metadata:
+      labels:
+        app: luis-mencia-web
+        tier: frontend
+        owner: luis-mencia
+    spec:
+      containers:
+        - name: luis-mencia-web-container
+          image: luismencia/vg-web-sipreb:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+              name: http
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: luis-mencia-configmap
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "100m"
+            limits:
+              memory: "128Mi"
+              cpu: "200m"
+          # Liveness probe - verifica si Nginx está respondiendo
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          # Readiness probe - verifica si el frontend está listo
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3

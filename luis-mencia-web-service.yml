@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: luis-mencia-web-service
+  labels:
+    app: luis-mencia-web
+    tier: frontend
+    owner: luis-mencia
+spec:
+  type: LoadBalancer
+  selector:
+    app: luis-mencia-web
+  ports:
+    - protocol: TCP
+      port: 5173
+      targetPort: 80
+  sessionAffinity: None
