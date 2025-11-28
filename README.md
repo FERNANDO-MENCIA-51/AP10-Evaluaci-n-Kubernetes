@@ -172,4 +172,3 @@ kubectl delete -f luis-mencia-secrets.yml
 4. **Réplicas**: Cada servicio tiene 2 réplicas para garantizar disponibilidad
 
 ---
-
